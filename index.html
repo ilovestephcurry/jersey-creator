@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Streetball Jersey Creator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #bbb;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .container {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .controls {
+      min-width: 230px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #181818;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+      gap: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #444;
+      background: #222;
+      color: #eee;
+    }
+
+    input[type="color"] {
+      padding: 0;
+      border: none;
+      background: transparent;
+      width: 40px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .jersey-wrapper {
+      padding: 15px 25px;
+      background: #181818;
+      border-radius: 16px;
+      border: 1px solid #333;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .jersey {
+      position: relative;
+      width: 190px;
+      height: 270px;
+      background: #1e88e5;
+      border-radius: 22px 22px 10px 10px;
+      border: 6px solid #ffffff;
+      box-sizing: border-box;
+    }
+
+    /* Neck */
+    .jersey-neck {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 40px;
+      background: #111;
+      border-bottom-left-radius: 45px;
+      border-bottom-right-radius: 45px;
+    }
+
+    /* Shoulders */
+    .jersey-shoulder {
+      position: absolute;
+      top: 0;
+      width: 42px;
+      height: 65px;
+      background: inherit;
+      border: 6px solid #ffffff;
+      border-bottom: none;
+      box-sizing: border-box;
+    }
+
+    .jersey-shoulder.left {
+      left: -6px;
+      border-radius: 22px 0 0 0;
+    }
+
+    .jersey-shoulder.right {
+      right: -6px;
+      border-radius: 0 22px 0 0;
+    }
+
+    /* Side panels (clean streetball vibe) */
+    .side-panel {
+      position: absolute;
+      top: 40px;
+      bottom: 20px;
+      width: 18px;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    .side-panel.left {
+      left: 10px;
+    }
+
+    .side-panel.right {
+      right: 10px;
+    }
+
+    /* Text */
+    .team-name {
+      position: absolute;
+      top: 60px;
+      width: 100%;
+      text-align: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .number {
+      position: absolute;
+      top: 105px;
+      width: 100%;
+      text-align: center;
+      font-weight: 900;
+      font-size: 72px;
+    }
+
+    .player-name {
+      position: absolute;
+      bottom: 35px;
+      width: 100%;
+      text-align: center;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+      max-width: 420px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Streetball Jersey Creator</h1>
+  <div class="subtitle">Type your team, name, number and pick colors. Everything here is editable.</div>
+
+  <div class="container">
+    <div class="controls">
+      <label>
+        Team name
+        <input id="teamName" type="text" placeholder="BLACKTOP LEGENDS" />
+      </label>
+
+      <label>
+        Player name
+        <input id="playerName" type="text" placeholder="DANIEL" />
+      </label>
+
+      <label>
+        Number
+        <input id="number" type="number" min="0" max="99" value="23" />
+      </label>
+
+      <div class="color-row">
+        <span>Jersey color</span>
+        <input id="jerseyColor" type="color" value="#1e88e5" />
+      </div>
+
+      <div class="color-row">
+        <span>Trim color</span>
+        <input id="trimColor" type="color" value="#ffffff" />
+      </div>
+
+      <div class="color-row">
+        <span>Text color</span>
+        <input id="textColor" type="color" value="#ffffff" />
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="jersey-wrapper">
+        <div id="jersey" class="jersey">
+          <div class="jersey-neck"></div>
+          <div class="jersey-shoulder left"></div>
+          <div class="jersey-shoulder right"></div>
+          <div class="side-panel left"></div>
+          <div class="side-panel right"></div>
+
+          <div id="teamNameDisplay" class="team-name">BLACKTOP LEGENDS</div>
+          <div id="numberDisplay" class="number">23</div>
+          <div id="playerNameDisplay" class="player-name">DANIEL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    This page is fully editable: change the text and colors on the left and the jersey updates live.
+  </div>
+
+  <script>
+    const teamNameInput = document.getElementById("teamName");
+    const playerNameInput = document.getElementById("playerName");
+    const numberInput = document.getElementById("number");
+    const jerseyColorInput = document.getElementById("jerseyColor");
+    const trimColorInput = document.getElementById("trimColor");
+    const textColorInput = document.getElementById("textColor");
+
+    const jersey = document.getElementById("jersey");
+    const teamNameDisplay = document.getElementById("teamNameDisplay");
+    const playerNameDisplay = document.getElementById("playerNameDisplay");
+    const numberDisplay = document.getElementById("numberDisplay");
+
+    function updateJersey() {
+      teamNameDisplay.textContent =
+        (teamNameInput.value.trim() || "TEAM NAME").toUpperCase();
+      playerNameDisplay.textContent =
+        (playerNameInput.value.trim() || "PLAYER").toUpperCase();
+      numberDisplay.textContent =
+        numberInput.value || "00";
+
+      const jerseyColor = jerseyColorInput.value;
+      const trimColor = trimColorInput.value;
+      const textColor = textColorInput.value;
+
+      jersey.style.backgroundColor = jerseyColor;
+      jersey.style.borderColor = trimColor;
+
+      document.querySelectorAll(".jersey-shoulder").forEach(s => {
+        s.style.backgroundColor = jerseyColor;
+        s.style.borderColor = trimColor;
+      });
+
+      teamNameDisplay.style.color = textColor;
+      playerNameDisplay.style.color = textColor;
+      numberDisplay.style.color = textColor;
+    }
+
+    [teamNameInput, playerNameInput, numberInput,
+     jerseyColorInput, trimColorInput, textColorInput]
+      .forEach(input => input.addEventListener("input", updateJersey));
+
+    updateJersey();
+  </script>
+</body>
+</html>
